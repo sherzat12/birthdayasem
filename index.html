@@ -70,7 +70,7 @@ function rain(){const e=["🎉","💖","✨","🌸","🎊"];for(let i=0;i<90;i++
 let left=W.length;
 W.forEach(w=>{const s=document.createElement("span");s.className="cd";s.innerHTML="<i></i>";
   s.onclick=()=>{if(s.dataset.o)return;s.dataset.o=1;s.classList.add("off");$("out").textContent=w;
-    if(!--left)setTimeout(()=>{$("game").style.display="none";$("end").style.display="block";melody();rain()},3500)};
+    if(!--left)setTimeout(()=>{$("game").style.display="none";$("end").style.display="block";melody();rain()},1800)};
   $("b").appendChild(s)});
 let busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
