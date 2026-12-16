@@ -30,6 +30,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 #out{font-size:22px;min-height:88px;max-width:380px;margin-top:16px}
 #end{display:none;background:#fff;border-radius:28px;padding:24px;max-width:380px;box-shadow:0 10px 35px #c48bd655}
 button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:#d9559b;color:#fff;font-size:17px}
+.pc{margin-top:22px;padding-top:10px;border-top:2px dashed #e8c6e4}
 #scare{display:none;position:fixed;inset:0;z-index:9;background:#000;align-items:center;justify-content:center;font-size:75vw}
 @keyframes s{50%{transform:scale(1.25) rotate(5deg)}}
 .c{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:d 4s linear forwards}
@@ -46,9 +47,11 @@ button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:
 <div id="end">
   <h1>С днём рождения, Асема! 💖</h1>
   <p>Пусть в твоей жизни всегда будет человек, которому хочется рассказать, как прошёл день, место, куда хочется возвращаться, и мечта, ради которой хочется вставать утром.</p>
-  <button id="pens">👵 Оформить пенсию</button>
-  <p id="p"></p>
-  <button id="btn">🎁 Последний подарок</button>
+  <button id="btn">🎁 Подарок</button>
+  <div class="pc">
+    <button id="pens">👵 Оформить пенсию</button>
+    <p id="p"></p>
+  </div>
 </div>
 <div id="scare"><img data-src="jk.jpg" alt="" style="width:100%;height:100%;object-fit:contain" onerror="this.parentNode.textContent='🐰'"></div>
 <script>
@@ -86,7 +89,7 @@ $("btn").onclick=async()=>{
   o.remove();
   sc.style.display="flex";
   if(im.animate)im.animate([{transform:"scale(.1)"},{transform:"scale(1.35) rotate(-4deg)",offset:.12},{transform:"scale(1.1) rotate(4deg)",offset:.25},{transform:"scale(1.25) rotate(-3deg)",offset:.4},{transform:"scale(1)",offset:.6},{transform:"scale(1)"}],{duration:2800,fill:"both"});
-  try{const s=x.createOscillator(),g=x.createGain();s.type="sawtooth";s.frequency.setValueAtTime(500,x.currentTime);s.frequency.linearRampToValueAtTime(1400,x.currentTime+1.2);g.gain.value=.35;s.connect(g).connect(x.destination);s.start();s.stop(x.currentTime+1.5);setTimeout(()=>x.close(),1800)}catch(e){}
+  try{[523,659,784,1047].forEach((f,k)=>{const s=x.createOscillator(),g=x.createGain(),t=x.currentTime+k*.14;s.type="sine";s.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.14,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+1);s.connect(g).connect(x.destination);s.start(t);s.stop(t+1)});setTimeout(()=>x.close(),2000)}catch(e){}
   await wait(1700);
   const c=document.createElement("div");
   c.textContent="с днём рождения, пенсионерка 😘";
