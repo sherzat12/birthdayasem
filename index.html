@@ -82,7 +82,7 @@ $("btn").onclick=async()=>{
   const o=document.createElement("div");
   o.style.cssText="position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;padding:24px";
   document.body.appendChild(o);
-  for(const [t,ms] of [["Загружаем твой подарок... 12%",1300],["67% оо six seven",1300],["Загружаем твой подарок... 99%",2200],["ой",1200],["кажется, он живой...",1800],["не оборачивайся",1600],["",900]]){o.textContent=t;await wait(ms)}
+  for(const [t,ms] of [["Загружаем твой подарок... 12%",1300],["34% проверяем, заслужила ли ты...",1400],["41% ладно, заслужила",1300],["52% ищем твой режим сна... не найден",1500],["67% оо six seven",1300],["78% оформляем пенсию 👵",1400],["89% договариваемся с курьером",1400],["Загружаем твой подарок... 99%",2200],["ой",1200],["кажется, он живой...",1800],["не оборачивайся",1600],["",900]]){o.textContent=t;await wait(ms)}
   o.remove();
   sc.style.display="flex";
   if(im.animate)im.animate([{transform:"scale(.1)"},{transform:"scale(1.35) rotate(-4deg)",offset:.12},{transform:"scale(1.1) rotate(4deg)",offset:.25},{transform:"scale(1.25) rotate(-3deg)",offset:.4},{transform:"scale(1)",offset:.6},{transform:"scale(1)"}],{duration:2800,fill:"both"});
