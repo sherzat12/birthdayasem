@@ -11,8 +11,22 @@
 <meta property="og:image" content="https://sherzat12.github.io/birthdayasem/preview.png">
 <style>
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffe0ee,#e5dcff);font-family:system-ui;text-align:center;color:#6b3566;padding:0 16px;overflow-x:hidden}
-#b span{font-size:56px;padding:4px;display:inline-block;cursor:pointer}
-#cake{font-size:130px}
+#game{background:#fff9;border-radius:36px;padding:26px 18px 14px;width:100%;max-width:360px;box-sizing:border-box;box-shadow:0 15px 45px #c48bd655}
+#game h1{font-size:28px;margin:0 0 18px}
+#b{display:flex;justify-content:center;gap:4px;position:relative;z-index:2;margin-bottom:-8px}
+.cd{width:46px;height:118px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cd:before{content:"";position:absolute;bottom:0;left:16px;width:14px;height:72px;border-radius:7px 7px 3px 3px;background:repeating-linear-gradient(-45deg,#ff8fc1 0 9px,#fff 9px 18px);box-shadow:0 2px 6px #0002}
+.cd:nth-child(even):before{background:repeating-linear-gradient(-45deg,#b59cff 0 9px,#fff 9px 18px)}
+.cd i{position:absolute;bottom:74px;left:12px;width:22px;height:34px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 8%,#ffe066 35%,#ff8a3d 75%);box-shadow:0 0 20px 9px #ffc85a99;transform-origin:50% 100%;animation:fl .9s ease-in-out infinite alternate}
+.cd:nth-child(even) i{animation-delay:-.45s}
+@keyframes fl{to{transform:scale(.88,1.12) rotate(6deg)}}
+.cd.off i{background:#aaa8;box-shadow:none;animation:sm 1.4s ease-out forwards}
+@keyframes sm{to{opacity:0;transform:translateY(-55px) scale(1.8)}}
+#cake{position:relative;width:270px;margin:auto}
+#cake div{margin:auto;border-radius:20px 20px 10px 10px;box-shadow:inset 0 -9px 0 #0000000d}
+#cake .t1{width:240px;height:64px;background:linear-gradient(#fff 30%,#ffb7d5 30%)}
+#cake .t2{width:270px;height:78px;background:linear-gradient(#fff 28%,#cbb8ff 28%)}
+#cake .pl{width:290px;margin-left:-10px;height:12px;border-radius:99px;background:#fff;box-shadow:0 6px 14px #0001}
 #out{font-size:22px;min-height:88px;max-width:380px;margin-top:16px}
 #end{display:none;background:#fff;border-radius:28px;padding:24px;max-width:380px;box-shadow:0 10px 35px #c48bd655}
 button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:#d9559b;color:#fff;font-size:17px}
@@ -26,7 +40,7 @@ button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:
 <div id="game">
   <h1>Асема, задуй свечки</h1>
   <div id="b"></div>
-  <div id="cake">🎂</div>
+  <div id="cake"><div class="t1"></div><div class="t2"></div><div class="pl"></div></div>
   <div id="out">Нажимай на каждую 🤍</div>
 </div>
 <div id="end">
@@ -54,8 +68,8 @@ function melody(){try{
 }catch(e){}}
 function rain(){const e=["🎉","💖","✨","🌸","🎊"];for(let i=0;i<90;i++)setTimeout(()=>{const s=document.createElement("span");s.className="c";s.textContent=e[i%5];s.style.left=Math.random()*92+"vw";document.body.appendChild(s);setTimeout(()=>s.remove(),4200)},i*40)}
 let left=W.length;
-W.forEach(w=>{const s=document.createElement("span");s.textContent="🕯️";
-  s.onclick=()=>{if(s.dataset.o)return;s.dataset.o=1;s.textContent="💨";$("out").textContent=w;
+W.forEach(w=>{const s=document.createElement("span");s.className="cd";s.innerHTML="<i></i>";
+  s.onclick=()=>{if(s.dataset.o)return;s.dataset.o=1;s.classList.add("off");$("out").textContent=w;
     if(!--left)setTimeout(()=>{$("game").style.display="none";$("end").style.display="block";melody();rain()},3500)};
   $("b").appendChild(s)});
 let busy=false;
