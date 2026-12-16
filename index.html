@@ -11,7 +11,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 #out{font-size:22px;min-height:88px;max-width:380px;margin-top:16px}
 #end{display:none;background:#fff;border-radius:28px;padding:24px;max-width:380px;box-shadow:0 10px 35px #c48bd655}
 button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:#d9559b;color:#fff;font-size:17px}
-#scare{display:none;position:fixed;inset:0;z-index:9;background:#000;align-items:center;justify-content:center;font-size:75vw;animation:s .12s infinite}
+#scare{display:none;position:fixed;inset:0;z-index:9;background:#000;align-items:center;justify-content:center;font-size:75vw}
 @keyframes s{50%{transform:scale(1.25) rotate(5deg)}}
 .c{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:d 4s linear forwards}
 @keyframes d{to{transform:translateY(110vh) rotate(540deg)}}
@@ -31,7 +31,7 @@ button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:
   <p id="p"></p>
   <button id="btn">🎁 Последний подарок</button>
 </div>
-<div id="scare"><img src="jk.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%" onerror="this.parentNode.textContent='🐰'"></div>
+<div id="scare"><img src="jk.jpg" alt="" style="width:100%;height:100%;object-fit:contain" onerror="this.parentNode.textContent='🐰'"></div>
 <script>
 const W=["Пусть ты всегда будешь собой, потому что лучше всё равно не придумать","Пусть рядом будут люди, с которыми можно смеяться до слёз","Пусть родные будут здоровы и как можно дольше рядом","Пусть всё, чего ты боишься, окажется легче, чем ты думала","Пусть однажды ты оглянешься и скажешь: я живу жизнь, о которой мечтала"];
 const P=["Поздравляем, пенсионерка Асема 👵","Ваша льготная проездная карта уже готова 🚌","В набор входят: тонометр, семечки и лавочка у подъезда 🌻","Теперь ты имеешь полное право говорить: «вот в наше время...»","Соцфонд посмотрел на тебя и сказал: девушка, вы слишком красивая, приходите позже 💅"];
@@ -52,11 +52,29 @@ W.forEach(w=>{const s=document.createElement("span");s.textContent="🕯️";
   s.onclick=()=>{if(s.dataset.o)return;s.dataset.o=1;s.textContent="💨";$("out").textContent=w;
     if(!--left)setTimeout(()=>{$("game").style.display="none";$("end").style.display="block";melody();rain()},3500)};
   $("b").appendChild(s)});
-$("btn").onclick=()=>{
+let busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$("btn").onclick=async()=>{
+  if(busy)return; busy=true;
   if(window.song&&window.song.state!="closed")window.song.close();
-  $("scare").style.display="flex";
-  try{const x=new AC(),o=x.createOscillator(),g=x.createGain();o.type="sawtooth";o.frequency.setValueAtTime(500,x.currentTime);o.frequency.linearRampToValueAtTime(1400,x.currentTime+1.5);g.gain.value=.35;o.connect(g).connect(x.destination);o.start();o.stop(x.currentTime+1.8);setTimeout(()=>x.close(),2000)}catch(e){}
-  setTimeout(()=>{$("scare").style.display="none";$("btn").textContent="шучу";rain()},2000);
+  let x=null; try{x=new AC();x.resume()}catch(e){}
+  const sc=$("scare"),im=sc.querySelector("img")||sc.firstChild;
+  const o=document.createElement("div");
+  o.style.cssText="position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;padding:24px";
+  document.body.appendChild(o);
+  for(const [t,ms] of [["Загружаем твой подарок... 12%",1300],["Загружаем твой подарок... 67%",1300],["Загружаем твой подарок... 99%",2200],["ой",1200],["кажется, он живой...",1800],["не оборачивайся",1600],["",900]]){o.textContent=t;await wait(ms)}
+  o.remove();
+  sc.style.display="flex";
+  if(im.animate)im.animate([{transform:"scale(.1)"},{transform:"scale(1.35) rotate(-4deg)",offset:.12},{transform:"scale(1.1) rotate(4deg)",offset:.25},{transform:"scale(1.25) rotate(-3deg)",offset:.4},{transform:"scale(1)",offset:.6},{transform:"scale(1)"}],{duration:2800,fill:"both"});
+  try{const s=x.createOscillator(),g=x.createGain();s.type="sawtooth";s.frequency.setValueAtTime(500,x.currentTime);s.frequency.linearRampToValueAtTime(1400,x.currentTime+1.2);g.gain.value=.35;s.connect(g).connect(x.destination);s.start();s.stop(x.currentTime+1.5);setTimeout(()=>x.close(),1800)}catch(e){}
+  await wait(1700);
+  const c=document.createElement("div");
+  c.textContent="с днём рождения, пенсионерка 😘";
+  c.style.cssText="position:fixed;left:16px;right:16px;bottom:10%;z-index:10;background:#fff;color:#6b3566;border-radius:22px;padding:16px;font-size:22px";
+  document.body.appendChild(c);
+  await wait(3000);
+  c.remove(); sc.style.display="none";
+  $("btn").textContent="шучу"; rain(); busy=false;
 };
 </script>
 </body>
