@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Асема 💖</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffe0ee,#e5dcff);font-family:system-ui;text-align:center;color:#6b3566;padding:0 16px;overflow-x:hidden}
+#b span{font-size:56px;padding:4px;display:inline-block;cursor:pointer}
+#cake{font-size:130px}
+#out{font-size:22px;min-height:88px;max-width:380px;margin-top:16px}
+#end{display:none;background:#fff;border-radius:28px;padding:24px;max-width:380px;box-shadow:0 10px 35px #c48bd655}
+button{border:0;border-radius:99px;padding:14px 24px;margin-top:12px;background:#d9559b;color:#fff;font-size:17px}
+#scare{display:none;position:fixed;inset:0;z-index:9;background:#000;align-items:center;justify-content:center;font-size:75vw;animation:s .12s infinite}
+@keyframes s{50%{transform:scale(1.25) rotate(5deg)}}
+.c{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:d 4s linear forwards}
+@keyframes d{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div id="game">
+  <h1>Асема, задуй свечки</h1>
+  <div id="b"></div>
+  <div id="cake">🎂</div>
+  <div id="out">Нажимай на каждую 🤍</div>
+</div>
+<div id="end">
+  <h1>С днём рождения, Асема! 💖</h1>
+  <p>Пусть в твоей жизни всегда будет человек, которому хочется рассказать, как прошёл день, место, куда хочется возвращаться, и мечта, ради которой хочется вставать утром.</p>
+  <button id="pens">👵 Оформить пенсию</button>
+  <p id="p"></p>
+  <button id="btn">🎁 Последний подарок</button>
+</div>
+<div id="scare"><img src="jk.jpg" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.textContent='🐰'"></div>
+<script>
+const W=["Пусть ты всегда будешь собой, потому что лучше всё равно не придумать","Пусть рядом будут люди, с которыми можно смеяться до слёз","Пусть родные будут здоровы и как можно дольше рядом","Пусть всё, чего ты боишься, окажется легче, чем ты думала","Пусть однажды ты оглянешься и скажешь: я живу жизнь, о которой мечтала"];
+const P=["Поздравляем, пенсионерка Асема 👵","Ваша льготная проездная карта уже готова 🚌","В набор входят: тонометр, семечки и лавочка у подъезда 🌻","Теперь ты имеешь полное право говорить: «вот в наше время...»","Соцфонд посмотрел на тебя и сказал: девушка, вы слишком красивая, приходите позже 💅"];
+let pi=0;
+const $=id=>document.getElementById(id);
+$("pens").onclick=()=>{$("p").textContent=P[pi++%P.length];$("pens").textContent=pi<P.length?"👵 Дальше":"👵 Оформить ещё раз"};
+const AC=window.AudioContext||window.webkitAudioContext;
+function melody(){try{
+  const x=new AC();
+  const n=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+  let t=x.currentTime+.1;
+  n.forEach(([f,d])=>{const o=x.createOscillator(),g=x.createGain(),L=d*.48;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+L);o.connect(g).connect(x.destination);o.start(t);o.stop(t+L);t+=L});
+  window.song=x;
+}catch(e){}}
+function rain(){const e=["🎉","💖","✨","🌸","🎊"];for(let i=0;i<90;i++)setTimeout(()=>{const s=document.createElement("span");s.className="c";s.textContent=e[i%5];s.style.left=Math.random()*92+"vw";document.body.appendChild(s);setTimeout(()=>s.remove(),4200)},i*40)}
+let left=W.length;
+W.forEach(w=>{const s=document.createElement("span");s.textContent="🕯️";
+  s.onclick=()=>{if(s.dataset.o)return;s.dataset.o=1;s.textContent="💨";$("out").textContent=w;
+    if(!--left)setTimeout(()=>{$("game").style.display="none";$("end").style.display="block";melody();rain()},3500)};
+  $("b").appendChild(s)});
+$("btn").onclick=()=>{
+  if(window.song&&window.song.state!="closed")window.song.close();
+  $("scare").style.display="flex";
+  try{const x=new AC(),o=x.createOscillator(),g=x.createGain();o.type="sawtooth";o.frequency.setValueAtTime(500,x.currentTime);o.frequency.linearRampToValueAtTime(1400,x.currentTime+1.5);g.gain.value=.35;o.connect(g).connect(x.destination);o.start();o.stop(x.currentTime+1.8);setTimeout(()=>x.close(),2000)}catch(e){}
+  setTimeout(()=>{$("scare").style.display="none";$("btn").textContent="шучу";rain()},2000);
+};
+</script>
+</body>
+</html>
